@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -75,6 +76,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
     val descripcion = stringArrayResource(R.array.descripcion)
     val precios = stringArrayResource(R.array.precios)
     val nota = stringArrayResource(R.array.nota)
+    var indice by remember { mutableStateOf(0) }
 
     Column(modifier) {
         Image(
@@ -91,7 +93,22 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 color = GastroRojo
             )
             Text(text = stringResource(R.string.subtitulo))
-            OutlinedTextField(
+
+
+            Text("${bares[0]} - ${tapas[0]}")
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                FilledTonalButton(onClick = {indice = (indice - 1 + bares.size) % bares.size}) {
+                    Text(stringResource(R.string.flecha_anterior))
+                }
+                Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(bares[indice])
+                    Text(stringResource(R.string.posicion, indice + 1, bares.size ))
+                }
+                FilledTonalButton(onClick = {indice = (indice + 1 ) % bares.size}) {
+                    Text(stringResource(R.string.flecha_sigiente))
+                }
+            }
+            /**OutlinedTextField(
                 value = bar,
                 onValueChange = { bar = it },
                 label = { Text(stringResource(R.string.etiqueta_bar)) },
@@ -117,7 +134,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal
                 )
-            )
+            )**/
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.me_gusta))
                 Spacer(Modifier.width(8.dp))
