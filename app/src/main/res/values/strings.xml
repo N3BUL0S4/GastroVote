@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">GastroVote</string>
+    <string name="titulo_tapas">Tapas destacadas</string>
+    <string name="boton_votar">Votar</string>
+    <string name="mensaje_voto_registrado">¡Voto registrado!</string>
+    <string name="titulo">GastroVote</string>
+    <string name="subtitulo">Valora tu tapa</string>
+    <string name="banner_descripcion">Banner con tapas de la ruta</string>
+    <string name="etiqueta_bar">Nombre del bar</string>
+    <string name="etiqueta_tapa">Tapa que has probado</string>
+    <string name="etiqueta_precio">Precio (€)</string>
+    <string name="me_gusta">Me gusta</string>
+    <string name="pregunta_gustado">¿Te ha gustado?</string>
+    <string name="te_gusta">¡Te gusta esta tapa!</string>
+    <string name="descuento_estudiante">Descuento estudiante (10%)</string>
+    <string name="boton_limpiar">Limpiar</string>
+    <string name="boton_calcular">Calcular precio</string>
+    <string name="resumen_inicial">Aquí aparecerá el precio final</string>
+
+    <string name="toast_bar_tapa">Indica el bar y la tapa</string>
+    <string name="toast_precio_invalido">Introduce un precio válido</string>
+    <string name="toast_calculado">Precio calculado</string>
+    <string name="toast_limpio">Formulario limpio</string>
+    <string name="toast_carnet">Recuerda enseñar tu carnet de estudiante</string>
+
+    <string name="linea_descuento">Descuento estudiante: -%1$s €</string>
+    <string name="linea_sin_descuento">Descuento estudiante: no aplicado</string>
+    <string name="resumen_formato">Tapa: %1$s\nBar: %2$s\nPrecio: %3$s €\n%4$s\nPrecio final: %5$s €\nMe gusta: %6$s</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+
+</resources>
