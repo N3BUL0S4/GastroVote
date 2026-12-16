@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import com.example.gastrovote.sanchezgarcia.ui.theme.GastroVoteTheme
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -69,6 +70,11 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
     var meGusta by remember { mutableStateOf(false) }
     var estudiante by remember { mutableStateOf(false) }
     var resumen by remember { mutableStateOf(context.getString(R.string.resumen_inicial)) }
+    val bares = stringArrayResource(R.array.bares)
+    val tapas = stringArrayResource(R.array.tapas)
+    val descripcion = stringArrayResource(R.array.descripcion)
+    val precios = stringArrayResource(R.array.precios)
+    val nota = stringArrayResource(R.array.nota)
 
     Column(modifier) {
         Image(
@@ -78,13 +84,13 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
             contentScale = ContentScale.FillWidth
         )
         Column(modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
+
             Text(
                 text = stringResource(R.string.titulo),
                 style = MaterialTheme.typography.headlineMedium,
                 color = GastroRojo
             )
             Text(text = stringResource(R.string.subtitulo))
-
             OutlinedTextField(
                 value = bar,
                 onValueChange = { bar = it },

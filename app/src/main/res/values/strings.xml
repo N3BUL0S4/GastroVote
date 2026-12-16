@@ -29,4 +29,31 @@
     <string name="si">Sí</string>
     <string name="no">No</string>
 
+    <string-array name="bares" translatable="false">
+        <item>Taberna La Marinera</item>
+        <item>Gastro Bar MataVinos</item>
+        <item>Aryan Kebab</item>
+    </string-array>
+    
+    <string-array name="tapas" translatable="false">
+        <item>Marinera</item>
+        <item>Pan bao de ternera</item>
+        <item>Rollito kebab</item>
+    </string-array>
+    <string-array name="descripcion" translatable="false">
+        <item>Rosquilla con ensaladilla y anchoa</item>
+        <item>Pan bao relleno de ternera a baja temperatura con salsa PX</item>
+        <item>Tortita casera con salsa de la casa y carne de cordero con verduras de temporada</item>
+    </string-array>
+    <string-array name="precios" translatable="false">
+        <item>1.5</item>
+        <item>4</item>
+        <item>2.5</item>
+    </string-array>
+    <string-array name="nota" translatable="false">
+        <item>5</item>
+        <item>3.5</item>
+        <item>1.5</item>
+    </string-array>
+
 </resources>
