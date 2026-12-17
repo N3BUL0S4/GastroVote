@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,12 +17,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -33,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -77,6 +87,8 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
     val precios = stringArrayResource(R.array.precios)
     val nota = stringArrayResource(R.array.nota)
     var indice by remember { mutableStateOf(0) }
+    val favoritas = remember { List(bares.size) { false }.toMutableStateList() }
+
 
     Column(modifier) {
         Image(
@@ -85,7 +97,11 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             contentScale = ContentScale.FillWidth
         )
-        Column(modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
+        Column(
+            modifier = Modifier
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
 
             Text(
                 text = stringResource(R.string.titulo),
@@ -93,72 +109,95 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 color = GastroRojo
             )
             Text(text = stringResource(R.string.subtitulo))
-
-
-            Text("${bares[0]} - ${tapas[0]}")
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                FilledTonalButton(onClick = {indice = (indice - 1 + bares.size) % bares.size}) {
+            Row(
+                modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
+            ) {
+                FilledTonalButton(onClick = { indice = (indice - 1 + bares.size) % bares.size }) {
                     Text(stringResource(R.string.flecha_anterior))
                 }
-                Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     Text(bares[indice])
-                    Text(stringResource(R.string.posicion, indice + 1, bares.size ))
+                    Text(stringResource(R.string.posicion, indice + 1, bares.size))
                 }
-                FilledTonalButton(onClick = {indice = (indice + 1 ) % bares.size}) {
+                FilledTonalButton(onClick = { indice = (indice + 1) % bares.size }) {
                     Text(stringResource(R.string.flecha_sigiente))
                 }
             }
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(tapas[indice], style = MaterialTheme.typography.titleMedium)
+                        Text(descripcion[indice])
+                    }
+                    IconToggleButton(
+                        checked = favoritas[indice], onCheckedChange = { favoritas[indice] = it }) {
+                        Icon(
+                            imageVector = if (favoritas[indice]) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                            contentDescription = stringResource(R.string.me_gusta)
+                        )
+                    }
+                }
+                Row(modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically)
+                {
+                    Text(precios[indice]+" €")
+                }
+            }
             /**OutlinedTextField(
-                value = bar,
-                onValueChange = { bar = it },
-                label = { Text(stringResource(R.string.etiqueta_bar)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Words
-                )
+            value = bar,
+            onValueChange = { bar = it },
+            label = { Text(stringResource(R.string.etiqueta_bar)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Words
+            )
             )
             OutlinedTextField(
-                value = tapa,
-                onValueChange = { tapa = it },
-                label = { Text(stringResource(R.string.etiqueta_tapa)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
+            value = tapa,
+            onValueChange = { tapa = it },
+            label = { Text(stringResource(R.string.etiqueta_tapa)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
-                value = precio,
-                onValueChange = { precio = it },
-                label = { Text(stringResource(R.string.etiqueta_precio)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Decimal
-                )
+            value = precio,
+            onValueChange = { precio = it },
+            label = { Text(stringResource(R.string.etiqueta_precio)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Decimal
+            )
             )**/
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.me_gusta))
                 Spacer(Modifier.width(8.dp))
                 Switch(
-                    checked = meGusta,
-                    onCheckedChange = {
+                    checked = meGusta, onCheckedChange = {
                         meGusta = it
-                    }
-                )
+                    })
                 Spacer(Modifier.width(8.dp))
                 Text(if (meGusta) stringResource(R.string.te_gusta) else stringResource(R.string.pregunta_gustado))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
-                    checked = estudiante,
-                    onCheckedChange = {
+                    checked = estudiante, onCheckedChange = {
                         estudiante = it
                         if (it) Toast.makeText(
-                            context,
-                            context.getString(R.string.toast_carnet),
-                            Toast.LENGTH_LONG
+                            context, context.getString(R.string.toast_carnet), Toast.LENGTH_LONG
                         ).show()
-                    }
-                )
+                    })
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.descuento_estudiante))
             }
@@ -174,9 +213,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                     estudiante = false
                     resumen = context.getString(R.string.resumen_inicial)
                     Toast.makeText(
-                        context,
-                        context.getString(R.string.toast_limpio),
-                        Toast.LENGTH_LONG
+                        context, context.getString(R.string.toast_limpio), Toast.LENGTH_LONG
                     ).show()
                 }, modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.boton_limpiar))
@@ -205,15 +242,13 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                                 tapa,
                                 bar,
                                 String.format("%.2f", importe),
-                                if (estudiante)
-                                    context.getString(R.string.linea_descuento, String.format("%.2f",descuento))
-                                else
-                                    context.getString(R.string.linea_sin_descuento),
+                                if (estudiante) context.getString(
+                                    R.string.linea_descuento, String.format("%.2f", descuento)
+                                )
+                                else context.getString(R.string.linea_sin_descuento),
                                 String.format("%.2f", preciof),
-                                if (meGusta)
-                                    context.getString(R.string.si)
-                                else
-                                    context.getString(R.string.no)
+                                if (meGusta) context.getString(R.string.si)
+                                else context.getString(R.string.no)
 
                             )
                             Toast.makeText(
