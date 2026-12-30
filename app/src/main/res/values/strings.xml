@@ -1,62 +1,149 @@
 <resources>
     <string name="app_name">GastroVote</string>
-    <string name="titulo_tapas">Tapas destacadas</string>
-    <string name="boton_votar">Votar</string>
-    <string name="mensaje_voto_registrado">¡Voto registrado!</string>
-    <string name="titulo">GastroVote</string>
-    <string name="subtitulo">Valora tu tapa</string>
+    <string name="subtitulo">Ruta de tapas</string>
     <string name="banner_descripcion">Banner con tapas de la ruta</string>
-    <string name="etiqueta_bar">Nombre del bar</string>
-    <string name="etiqueta_tapa">Tapa que has probado</string>
-    <string name="etiqueta_precio">Precio (€)</string>
     <string name="me_gusta">Me gusta</string>
-    <string name="pregunta_gustado">¿Te ha gustado?</string>
-    <string name="te_gusta">¡Te gusta esta tapa!</string>
     <string name="descuento_estudiante">Descuento estudiante (10%)</string>
+    <string name="titulo_tamano">Tamaño de la tapa</string>
+    <string name="tamano_tapa">Tapa</string>
+    <string name="tamano_media_racion">Media ración</string>
+    <string name="tamano_racion">Ración</string>
+    <string name="titulo_puntuacion">Puntuación</string>
+    <string name="puntuacion_estrella">Estrella de puntuación %1$d</string>
+    <string name="puntuacion_sin_puntuar">Sin puntuar</string>
+    <string name="puntuacion_mejorable">Mejorable</string>
+    <string name="puntuacion_correcta">Correcta</string>
+    <string name="puntuacion_muy_buena">¡Muy buena!</string>
+    <string name="puntuacion_espectacular">¡Espectacular!</string>
+    <string name="calidad_precio">Calidad-precio</string>
+    <string name="quality_value">%1$d/10</string>
+    <string name="titulo_etiquetas">Etiquetas</string>
+    <string name="etiqueta_vegetariana">Vegetariana</string>
+    <string name="etiqueta_sin_gluten">Sin gluten</string>
+    <string name="etiqueta_picante">Picante</string>
+    <string name="etiqueta_comentario">Comentario (opcional)</string>
+    <string name="contador_comentario">%1$d/200</string>
+    <string name="sin_etiquetas">Ninguna</string>
     <string name="boton_limpiar">Limpiar</string>
-    <string name="boton_calcular">Calcular precio</string>
-    <string name="resumen_inicial">Aquí aparecerá el precio final</string>
-
-    <string name="toast_bar_tapa">Indica el bar y la tapa</string>
-    <string name="toast_precio_invalido">Introduce un precio válido</string>
-    <string name="toast_calculado">Precio calculado</string>
+    <string name="boton_publicar_resena">Publicar reseña</string>
+    <string name="boton_cancelar">Cancelar</string>
+    <string name="toast_resena_publicada">¡Reseña publicada!</string>
     <string name="toast_limpio">Formulario limpio</string>
     <string name="toast_carnet">Recuerda enseñar tu carnet de estudiante</string>
+    <string name="toast_favorito_anadido">Añadido a favoritos</string>
+    <string name="toast_favorito_eliminado">Quitado de favoritos</string>
+    <string name="confirmar_limpiar_titulo">¿Borrar la reseña?</string>
+    <string name="confirmar_limpiar_mensaje">Se borrarán los datos del formulario. El bar seleccionado y el progreso de la ruta no cambiarán.</string>
 
-    <string name="linea_descuento">Descuento estudiante: -%1$s €</string>
-    <string name="linea_sin_descuento">Descuento estudiante: no aplicado</string>
-    <string name="resumen_formato">Tapa: %1$s\nBar: %2$s\nPrecio: %3$s €\n%4$s\nPrecio final: %5$s €\nMe gusta: %6$s</string>
+    <plurals name="progreso_ruta">
+        <item quantity="one">Ruta: %1$d de %2$d bar</item>
+        <item quantity="other">Ruta: %1$d de %2$d bares</item>
+    </plurals>
     <string name="si">Sí</string>
-    <string name="no">No</string>
-    <string name="flecha_anterior">⬅</string>
-    <string name="flecha_sigiente">➡</string>
-    <string name="posicion">Posicion: %1$s de %2$s</string>
-
-    <string-array name="bares" translatable="false">
-        <item>Taberna La Marinera</item>
-        <item>Gastro Bar MataVinos</item>
-        <item>Aryan Kebab</item>
-    </string-array>
-    
-    <string-array name="tapas" translatable="false">
-        <item>Marinera</item>
-        <item>Pan bao de ternera</item>
-        <item>Rollito kebab</item>
-    </string-array>
-    <string-array name="descripcion" translatable="false">
-        <item>Rosquilla con ensaladilla y anchoa</item>
-        <item>Pan bao relleno de ternera a baja temperatura con salsa PX</item>
-        <item>Tortita casera con salsa de la casa y carne de cordero con verduras de temporada</item>
-    </string-array>
-    <string-array name="precios" translatable="false">
-        <item>1.5</item>
-        <item>4</item>
-        <item>2.5</item>
-    </string-array>
-    <string-array name="nota" translatable="false">
-        <item>5</item>
-        <item>3.5</item>
-        <item>1.5</item>
-    </string-array>
+    <string name="title_home">Inicio</string>
+    <string name="title_route">Ruta</string>
+    <string name="title_bar_detail">Ficha del bar</string>
+    <string name="title_review">Tu reseña</string>
+    <string name="title_settings">Ajustes</string>
+    <string name="title_reviews">Mis reseñas</string>
+    <string name="title_favorites">Favoritos</string>
+    <string name="title_achievements">Mis logros</string>
+    <string name="title_about">Acerca de</string>
+    <string name="menu_home">Inicio</string>
+    <string name="menu_route">Ver la ruta</string>
+    <string name="menu_reviews">Mis reseñas</string>
+    <string name="menu_favorites">Favoritos</string>
+    <string name="menu_achievements">Mis logros</string>
+    <string name="menu_settings">Ajustes</string>
+    <string name="menu_about">Acerca de</string>
+    <string name="menu_share_app">Compartir GastroVote</string>
+    <string name="menu_accessibility">Abrir menú</string>
+    <string name="greeting">¡Hola!</string>
+    <string name="greeting_named">¡Hola, %1$s!</string>
+    <string name="button_view_route">Ver la ruta</string>
+    <string name="connection_wifi">Conectado por Wi-Fi</string>
+    <string name="connection_mobile">Conectado por datos móviles</string>
+    <string name="connection_other">Conexión disponible</string>
+    <string name="connection_offline">Sin conexión: la web del bar no estará disponible</string>
+    <string name="bar_not_rated">Sin valorar</string>
+    <string name="bar_average_rating">Media: %1$.1f/5 (%2$d)</string>
+    <string name="bar_reviewed">Reseñado</string>
+    <string name="bar_not_reviewed">Pendiente</string>
+    <string name="bar_favorite">Favorito</string>
+    <string name="bar_address">Dirección: %1$s</string>
+    <string name="bar_description_1">Rosquilla con ensaladilla rusa y anchoa</string>
+    <string name="bar_description_2">Pan bao relleno de ternera a baja temperatura con salsa PX</string>
+    <string name="bar_description_3">Tortita casera con salsa de la casa y carne de cordero con verduras de temporada</string>
+    <string name="bar_description_4">Arroz casero a las brasas con costilla ibérica</string>
+    <string name="bar_description_5">Revuelto de calabacín, cebolla y huevo</string>
+    <string name="bar_description_6">Habas guisadas con chorizo</string>
+    <string name="bar_description_7">Gamba rebozada sobre una base crujiente</string>
+    <string name="bar_description_8">Tomate con atún, huevo y aceitunas</string>
+    <string name="bar_phone">Teléfono: %1$s</string>
+    <string name="bar_web">Web</string>
+    <string name="bar_call">Llamar</string>
+    <string name="bar_directions">Cómo llegar</string>
+    <string name="bar_share">Compartir</string>
+    <string name="bar_share_text">Estoy probando la %1$s de %2$s en la ruta de la tapa con GastroVote</string>
+    <string name="bar_my_reviews">Tus reseñas de este bar</string>
+    <string name="button_write_review">Escribir reseña</string>
+    <string name="empty_route">Cargando bares…</string>
+    <string name="empty_reviews">Todavía no has publicado reseñas.</string>
+    <string name="empty_favorites">Todavía no tienes bares favoritos.</string>
+    <string name="empty_achievements">Los logros aparecerán aquí.</string>
+    <string name="filter_all_bars">Todos los bares</string>
+    <string name="filter_reviews_hint">Filtrar por bar</string>
+    <string name="review_date">Fecha: %1$s</string>
+    <string name="review_rating">Puntuación: %1$d/5</string>
+    <string name="review_value_for_money">Calidad-precio: %1$s</string>
+    <string name="review_liked">Me gusta: %1$s</string>
+    <string name="review_yes">Sí</string>
+    <string name="review_no">No</string>
+    <string name="empty_comment">Sin comentario</string>
+    <string name="review_tags">Etiquetas: %1$s</string>
+    <string name="review_comment">Comentario: %1$s</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_delete">Borrar</string>
+    <string name="confirm_delete_review_title">¿Borrar reseña?</string>
+    <string name="confirm_delete_review_message">Esta acción no se puede deshacer.</string>
+    <string name="toast_review_deleted">Reseña borrada</string>
+    <string name="toast_rate_before_publish">Puntúa la tapa antes de publicar</string>
+    <string name="toast_intent_unavailable">No hay ninguna aplicación disponible para esta acción.</string>
+    <string name="toast_name_saved">Nombre guardado</string>
+    <string name="settings_name">Nombre del usuario</string>
+    <string name="settings_name_hint">Escribe tu nombre</string>
+    <string name="settings_save_name">Guardar nombre</string>
+    <string name="settings_notifications">Activar notificaciones</string>
+    <string name="settings_test_reminder">Probar recordatorio</string>
+    <string name="settings_notification_permission_denied">Permiso de notificaciones denegado</string>
+    <string name="about_text">GastroVote · Versión %1$s\nDesarrollado por %2$s</string>
+    <string name="author_not_set">Nombre no configurado</string>
+    <string name="dialog_discard_review_title">¿Descartar la reseña?</string>
+    <string name="dialog_discard_review_message">Los cambios que no hayas guardado se perderán.</string>
+    <string name="achievement_first_bite">Primer bocado</string>
+    <string name="achievement_first_bite_description">Publica tu primera reseña</string>
+    <string name="achievement_critic">Crítico gastronómico</string>
+    <string name="achievement_critic_description">Reseña tres bares distintos</string>
+    <string name="achievement_heart">Corazón tapero</string>
+    <string name="achievement_heart_description">Marca tres bares como favoritos</string>
+    <string name="achievement_route">Ruta completada</string>
+    <string name="achievement_route_description">Reseña los ocho bares</string>
+    <string name="achievement_earned_date">Conseguido: %1$s</string>
+    <string name="achievement_pending">Pendiente</string>
+    <string name="dialog_achievement_title">¡Logro desbloqueado!</string>
+    <string name="notification_channel_name">Actividad de GastroVote</string>
+    <string name="notification_channel_description">Avisos de reseñas y recordatorios de la ruta</string>
+    <string name="notification_review_title">¡Reseña publicada!</string>
+    <string name="notification_review_message">Llevas %1$d de 8 bares</string>
+    <string name="notification_route_complete">¡Ruta completada!</string>
+    <string name="notification_reminder_title">GastroVote</string>
+    <plurals name="notification_reminder_message">
+        <item quantity="one">Te queda %1$d bar de la ruta. ¡Ánimo!</item>
+        <item quantity="other">Te quedan %1$d bares de la ruta. ¡Ánimo!</item>
+    </plurals>
+    <string name="review_size_price">Tamaño: %1$s · Precio: %2$.2f €</string>
+    <string name="review_price_calculation">Precio base: %1$.2f € · Precio por tamaño: %2$.2f € (%3$s) · Descuento: -%4$.2f € · Final: %5$.2f €</string>
+    <string name="review_price_breakdown">Base: %1$.2f € · Descuento: -%2$.2f € · Final: %3$.2f €</string>
+    <string name="share_app_text">Estoy probando GastroVote, la ruta de la tapa.</string>
 
 </resources>
